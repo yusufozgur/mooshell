@@ -155,7 +155,6 @@
               ]
               ++ (lib.optionals stdenv.hostPlatform.isLinux [
                 python3
-                libX11
               ])
               ++ (lib.optionals stdenv.hostPlatform.isDarwin [
                 zlib

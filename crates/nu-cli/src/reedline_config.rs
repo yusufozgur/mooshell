@@ -1269,12 +1269,6 @@ fn edit_from_record(
             EditCommand::CopyLeftBefore(char)
         }
         Ok(ECD::SwapCursorAndAnchor) => EditCommand::SwapCursorAndAnchor,
-        #[cfg(feature = "system-clipboard")]
-        Ok(ECD::CutSelectionSystem) => EditCommand::CutSelectionSystem,
-        #[cfg(feature = "system-clipboard")]
-        Ok(ECD::CopySelectionSystem) => EditCommand::CopySelectionSystem,
-        #[cfg(feature = "system-clipboard")]
-        Ok(ECD::PasteSystem) => EditCommand::PasteSystem,
         Ok(ECD::CopyTextObject) => EditCommand::CopyTextObject {
             text_object: parse_text_object(record, config, span)?,
         },
@@ -1439,12 +1433,6 @@ pub(crate) fn display_edit_command(edit: EditCommandDiscriminants) -> Option<&'s
         ECD::CopyLeftUntil => "CopyLeftUntil value: <char>",
         ECD::CopyLeftBefore => "CopyLeftBefore value: <char>",
         ECD::SwapCursorAndAnchor => "SwapCursorAndAnchor",
-        #[cfg(feature = "system-clipboard")]
-        ECD::CutSelectionSystem => "CutSelectionSystem",
-        #[cfg(feature = "system-clipboard")]
-        ECD::CopySelectionSystem => "CopySelectionSystem",
-        #[cfg(feature = "system-clipboard")]
-        ECD::PasteSystem => "PasteSystem",
         ECD::CutTextObject => {
             "CutTextObject scope: <string>, object_type: <string | record>, check_next?: <bool>"
         }
