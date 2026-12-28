@@ -1,78 +1,23 @@
-# Nushell <!-- omit in toc -->
-[![Crates.io](https://img.shields.io/crates/v/nu.svg)](https://crates.io/crates/nu)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/nushell/nushell/ci.yml?branch=main)](https://github.com/nushell/nushell/actions)
-[![Nightly Build](https://github.com/nushell/nushell/actions/workflows/nightly-build.yml/badge.svg)](https://github.com/nushell/nushell/actions/workflows/nightly-build.yml)
-[![Discord](https://img.shields.io/discord/601130461678272522.svg?logo=discord)](https://discord.gg/NtAbbGn)
-[![The Changelog #363](https://img.shields.io/badge/The%20Changelog-%23363-61c192.svg)](https://changelog.com/podcast/363)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/nushell/nushell)](https://github.com/nushell/nushell/graphs/commit-activity)
-[![GitHub contributors](https://img.shields.io/github/contributors/nushell/nushell)](https://github.com/nushell/nushell/graphs/contributors)
+# MooShell :cow:
 
-A new type of shell.
-
-![Example of nushell](assets/nushell-autocomplete6.gif "Example of nushell")
-
-## Table of Contents <!-- omit in toc -->
-
-- [Status](#status)
-- [Learning About Nu](#learning-about-nu)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Philosophy](#philosophy)
-  - [Pipelines](#pipelines)
-  - [Opening files](#opening-files)
-  - [Plugins](#plugins)
-- [Goals](#goals)
-- [Officially Supported By](#officially-supported-by)
-- [Contributing](#contributing)
-- [License](#license)
-
-## Status
-
-This project has reached a minimum-viable-product level of quality. Many people use it as their daily driver, but it may be unstable for some commands. Nu's design is subject to change as it matures.
-
-## Learning About Nu
-
-The [Nushell book](https://www.nushell.sh/book/) is the primary source of Nushell documentation. You can find [a full list of Nu commands in the book](https://www.nushell.sh/commands/), and we have many examples of using Nu in our [cookbook](https://www.nushell.sh/cookbook/).
-
-We're also active on [Discord](https://discord.gg/NtAbbGn); come and chat with us!
-
-## Installation
-
-To quickly install Nu:
-
-```bash
-# Linux and macOS
-brew install nushell
-# Windows
-winget install nushell
-```
-
-To use `Nu` in GitHub Action, check [setup-nu](https://github.com/marketplace/actions/setup-nu) for more detail.
-
-Detailed installation instructions can be found in the [installation chapter of the book](https://www.nushell.sh/book/installation.html). Nu is available via many package managers:
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/nushell.svg?columns=3)](https://repology.org/project/nushell/versions)
-
-For details about which platforms the Nushell team actively supports, see [our platform support policy](devdocs/PLATFORM_SUPPORT.md).
-
-## Configuration
-
-The default configurations can be found at [sample_config](crates/nu-config/default_files)
-which are the configuration files one gets when they start up Nushell for the first time.
-
-It sets all of the default configuration to run Nushell. From here one can
-then customize this file for their specific needs.
-
-To see where *config.nu* is located on your system simply type this command.
-
-```rust
-$nu.config-path
-```
-
-Please see our [book](https://www.nushell.sh/book/configuration.html) for all of the Nushell documentation.
+I like nushell's approach to shelling a lot, however it has accumulated too many
+features, so even if it has such a nice idea in the core, it is too bloated
+:cow:. I believe we can trim the excess fat and end up with a nice shell
+language.
 
 
 ## Philosophy
+
+I believe the bloat was caused by a misdirection in how much nushell should do
+and was fueled by AI slop crisis we are in right now. So in this repo, we value
+elegance, minimalism, and human-crafted code.
+
+
+
+
+
+
+<!-- 
 
 Nu draws inspiration from projects like PowerShell, functional programming languages, and modern CLI tools.
 Rather than thinking of files and data as raw streams of text, Nu looks at each input as something with structure.
@@ -208,24 +153,6 @@ Nu adheres closely to a set of goals that make up its design philosophy. As feat
 
 -   Finally, Nu views data functionally. Rather than using mutation, pipelines act as a means to load, change, and save data without mutable state.
 
-## Officially Supported By
-
-Please submit an issue or PR to be added to this list.
-
--   [zoxide](https://github.com/ajeetdsouza/zoxide)
--   [starship](https://github.com/starship/starship)
--   [oh-my-posh](https://ohmyposh.dev)
--   [Couchbase Shell](https://couchbase.sh)
--   [virtualenv](https://github.com/pypa/virtualenv)
--   [atuin](https://github.com/ellie/atuin)
--   [clap](https://github.com/clap-rs/clap/tree/master/clap_complete_nushell)
--   [Dorothy](http://github.com/bevry/dorothy)
--   [Direnv](https://github.com/direnv/direnv/blob/master/docs/hook.md#nushell)
--   [x-cmd](https://x-cmd.com/mod/nu)
--   [vfox](https://github.com/version-fox/vfox)
--   [Windmill](https://www.windmill.dev/docs/getting_started/scripts_quickstart/bash)
--   [Lacy](https://github.com/timothebot/lacy)
-
 ## Contributing
 
 See [Contributing](CONTRIBUTING.md) for details. Thanks to all the people who already contributed!
@@ -234,6 +161,8 @@ See [Contributing](CONTRIBUTING.md) for details. Thanks to all the people who al
   <img src="https://contributors-img.web.app/image?repo=nushell/nushell&max=750&columns=20" />
 </a>
 
+-->
+
 ## License
 
-The project is made available under the MIT license. See the `LICENSE` file for more information.
+The project is made available under the MIT license. See the `LICENSE` file for more information. 
