@@ -6,7 +6,6 @@ mod with_env;
 
 pub use config::ConfigDefault;
 pub use config::ConfigEnv;
-pub use config::ConfigFlatten;
 pub use config::ConfigMeta;
 pub use config::ConfigNu;
 pub use config::ConfigReset;

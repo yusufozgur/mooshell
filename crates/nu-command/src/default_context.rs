@@ -394,7 +394,6 @@ pub fn add_shell_command_context(mut engine_state: EngineState) -> EngineState {
             ConfigNu,
             ConfigEnv,
             ConfigDefault,
-            ConfigFlatten,
             ConfigMeta,
             ConfigReset,
             ConfigUseColors,

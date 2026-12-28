@@ -7,7 +7,6 @@ mod deansi;
 mod downcast;
 pub mod emoji;
 pub mod filesystem;
-pub mod flatten_json;
 pub mod float;
 pub mod locale;
 pub mod location;
@@ -36,7 +35,6 @@ pub use deansi::{
 };
 pub use downcast::downcast;
 pub use emoji::contains_emoji;
-pub use flatten_json::JsonFlattener;
 pub use float::ObviousFloat;
 pub use multilife::MultiLife;
 pub use nu_cow::NuCow;
