@@ -7,7 +7,6 @@ use prelude::*;
 use std::collections::HashMap;
 
 pub use ansi_coloring::UseAnsiColoring;
-pub use clip::ClipConfig;
 pub use completions::{
     CompletionAlgorithm, CompletionConfig, CompletionSort, ExternalCompleterConfig,
 };
@@ -34,7 +33,6 @@ pub use status_line::StatusLineConfig;
 pub use table::{FooterMode, TableConfig, TableIndent, TableIndexMode, TableMode, TrimStrategy};
 
 mod ansi_coloring;
-mod clip;
 mod completions;
 mod datetime_format;
 mod defaults;
@@ -62,7 +60,6 @@ pub struct Config {
     pub filesize: FilesizeConfig,
     pub table: TableConfig,
     pub ls: LsConfig,
-    pub clip: ClipConfig,
     pub color_config: HashMap<String, Value>,
     pub footer_mode: FooterMode,
     pub float_precision: i64,
@@ -132,8 +129,6 @@ impl Default for Config {
 
             cursor_shape: CursorShapeConfig::default(),
 
-            clip: ClipConfig::default(),
-
             color_config: defaults::default_color_config(),
             footer_mode: FooterMode::RowCount(25),
             float_precision: 2,
@@ -199,7 +194,6 @@ impl UpdateFromValue for Config {
                 "table" => self.table.update(val, current_path, errors),
                 "filesize" => self.filesize.update(val, current_path, errors),
                 "color_config" => self.color_config.update(val, current_path, errors),
-                "clip" => self.clip.update(val, current_path, errors),
                 "footer_mode" => self.footer_mode.update(val, current_path, errors),
                 "float_precision" => self.float_precision.update(val, current_path, errors),
                 "use_ansi_coloring" => self.use_ansi_coloring.update(val, current_path, errors),

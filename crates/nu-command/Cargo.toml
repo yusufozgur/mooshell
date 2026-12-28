@@ -162,9 +162,6 @@ webpki-roots = { workspace = true, optional = true }
 win_uds = { workspace = true }
 winreg = { workspace = true }
 
-[target.'cfg(all(not(target_arch = "wasm32"),not(target_os = "android")))'.dependencies]
-arboard = { version = "3.6.0", default-features = false, features = ["wayland-data-control"] }
-
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # `mode` uses rustix::fs::Mode / rustix::process::umask; uucore 0.12 only
 # enables rustix/process for that feature, so also enable `fs` (rustix/fs).

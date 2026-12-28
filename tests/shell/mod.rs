@@ -1452,13 +1452,12 @@ fn main_script_alias_persists() -> Result {
 }
 
 #[test]
-#[exp(nu_experimental::NATIVE_CLIP)]
 fn builtin_commands_can_be_shadowed_and_extended() -> Result {
     // Demonstrate that importing a module can shadow built-in commands and
     // add new subcommands, which is the motivating use case for this PR.
-    let outcome: String = test().run("use std/clip; clip")?;
-    assert_contains("clip copy52", &outcome);
-    assert_contains("clip prefix", &outcome);
+    let outcome: String = test().run("use std/random; random")?;
+    assert_contains("random dice", &outcome);
+    assert_contains("random int", &outcome);
 
     Ok(())
 }

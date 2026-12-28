@@ -4378,7 +4378,6 @@ dependencies = [
  "alphanumeric-sort",
  "ansi-str",
  "ansiopt",
- "arboard",
  "base64 0.23.1",
  "bracoxide",
  "brotli 9.1.1",

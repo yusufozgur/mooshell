@@ -2194,7 +2194,7 @@ mod tests {
         let args = vec![
             OsString::from("nu"),
             OsString::from("--experimental-options"),
-            OsString::from("[example, pipefail=true, native-clip=false]"),
+            OsString::from("[example, pipefail=true, dc-glob=false]"),
             OsString::from("--experimental-options"),
             OsString::from("reorder-cell-paths"),
             OsString::from("--experimental-options"),
@@ -2215,7 +2215,7 @@ mod tests {
             vec![
                 "example".to_string(),
                 "pipefail=true".to_string(),
-                "native-clip=false".to_string(),
+                "dc-glob=false".to_string(),
                 "reorder-cell-paths".to_string(),
                 "enforce-runtime-annotations=false".to_string(),
                 "cell-path-types=true".to_string(),

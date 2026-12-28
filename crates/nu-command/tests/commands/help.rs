@@ -1,4 +1,3 @@
-use nu_experimental::NATIVE_CLIP;
 use nu_test_support::fs::Stub::FileWithContent;
 use nu_test_support::playground::Playground;
 use nu_test_support::prelude::*;
@@ -630,11 +629,10 @@ fn help_subcommands_list_alias_under_its_own_name(#[case] code: &str) -> Result 
 }
 
 #[test]
-#[exp(NATIVE_CLIP)]
-fn clip_command_shows_module_qualified_decls_after_use() -> Result {
-    // Ensure running `clip` shows module-qualified subcommands like `clip prefix` after `use std/clip`.
-    let outcome: String = test().run("use std/clip; clip")?;
-    assert_contains("clip prefix", &outcome);
+fn random_command_shows_module_qualified_decls_after_use() -> Result {
+    // Ensure running `random` shows module-qualified subcommands like `random dice` after `use std/random`.
+    let outcome: String = test().run("use std/random; random")?;
+    assert_contains("random dice", &outcome);
     Ok(())
 }
 #[test]

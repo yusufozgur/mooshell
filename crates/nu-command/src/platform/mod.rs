@@ -1,6 +1,5 @@
 mod clear;
 #[cfg(not(target_arch = "wasm32"))]
-mod clip;
 mod dir_info;
 mod input;
 mod is_redirected;
@@ -17,7 +16,6 @@ mod whoami;
 
 pub use clear::Clear;
 #[cfg(not(target_arch = "wasm32"))]
-pub use clip::{ClipCommand, ClipCopy, ClipPaste};
 pub use dir_info::{DirBuilder, DirInfo, ExcludeGlob, FileInfo, SeenSet};
 pub use input::Input;
 pub use input::InputList;
