@@ -146,8 +146,8 @@ print $'(char nl)Copying release files...'; hr-line
 Then you can use `plugin use` to load the plugin into your session.
 For example:
 
-> plugin add ./nu_plugin_query
-> plugin use query
+> plugin add ./nu_plugin_gstat
+> plugin use gstat
 
 For more information, refer to https://www.nushell.sh/book/plugins.html
 " | save $'($dist)/README.txt' -f

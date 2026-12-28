@@ -11,7 +11,6 @@ echo.
 call :build crates\nu_plugin_example nu_plugin_example.exe
 call :build ..\..\crates\nu_plugin_gstat nu_plugin_gstat.exe
 call :build ..\..\crates\nu_plugin_inc nu_plugin_inc.exe
-call :build ..\..\crates\nu_plugin_query nu_plugin_query.exe
 call :build ..\..\crates\nu_plugin_custom_values nu_plugin_custom_values.exe
 
 cd ..\..

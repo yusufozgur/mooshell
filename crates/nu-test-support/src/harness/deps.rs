@@ -48,7 +48,6 @@ dependency!("nu_plugin_example");
 dependency!("nu_plugin_formats");
 dependency!("nu_plugin_gstat");
 dependency!("nu_plugin_inc");
-dependency!("nu_plugin_query");
 dependency!("nu_plugin_stress_internals");
 
 macro_rules! testbin_dependency {

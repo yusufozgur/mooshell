@@ -158,9 +158,6 @@
       <Component Id="Nu_Plugin_Gstat" Guid="*">
         <File Id="nu_plugin_gstat.exe" Source="$(var.SourceDir)\nu_plugin_gstat.exe" KeyPath="yes" />
       </Component>
-      <Component Id="Nu_Plugin_Query" Guid="*">
-        <File Id="nu_plugin_query.exe" Source="$(var.SourceDir)\nu_plugin_query.exe" KeyPath="yes" />
-      </Component>
       <Component Id="Nu_Plugin_Formats" Guid="*">
         <File Id="nu_plugin_formats.exe" Source="$(var.SourceDir)\nu_plugin_formats.exe" KeyPath="yes" />
       </Component>

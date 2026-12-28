@@ -81,12 +81,6 @@
                 buildInputs = [ previous.openssl ];
               };
               inc = { };
-              query = {
-                buildInputs = [
-                  previous.openssl
-                  previous.curlMinimal
-                ];
-              };
             }
           );
       };
@@ -129,7 +123,6 @@
               formats
               gstat
               inc
-              query
               ;
           };
         }

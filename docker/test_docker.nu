@@ -135,7 +135,6 @@ def "test main plugins are installed" [] {
     assert ("formats" in $plugins)
     assert ("gstat" in $plugins)
     assert ("inc" in $plugins)
-    assert ("query" in $plugins)
 }
 
 def "test config initialised" [] {

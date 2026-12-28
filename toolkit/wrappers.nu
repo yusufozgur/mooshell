@@ -56,7 +56,6 @@ export def build [
     let plugins = [
         nu_plugin_inc,
         nu_plugin_gstat,
-        nu_plugin_query,
         nu_plugin_example,
         nu_plugin_custom_values,
         nu_plugin_formats,
@@ -99,7 +98,6 @@ export def install [
     let plugins = [
         nu_plugin_inc,
         nu_plugin_gstat,
-        nu_plugin_query,
         nu_plugin_example,
         nu_plugin_custom_values,
         nu_plugin_formats,

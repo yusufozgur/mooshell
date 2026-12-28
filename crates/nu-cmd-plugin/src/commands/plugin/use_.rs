@@ -70,18 +70,18 @@ it was already previously registered with `plugin add`.
     fn examples(&self) -> Vec<Example<'_>> {
         vec![
             Example {
-                description: "Load the commands for the `query` plugin from $nu.plugin-path",
-                example: "plugin use query",
+                description: "Load the commands for the `gstat` plugin from $nu.plugin-path",
+                example: "plugin use gstat",
                 result: None,
             },
             Example {
-                description: "Load the commands for the plugin with the filename `~/.cargo/bin/nu_plugin_query` from $nu.plugin-path",
-                example: "plugin use ~/.cargo/bin/nu_plugin_query",
+                description: "Load the commands for the plugin with the filename `~/.cargo/bin/nu_plugin_gstat` from $nu.plugin-path",
+                example: "plugin use ~/.cargo/bin/nu_plugin_gstat",
                 result: None,
             },
             Example {
-                description: "Load the commands for the `query` plugin from a custom plugin registry file",
-                example: "plugin use --plugin-config local-plugins.msgpackz query",
+                description: "Load the commands for the `gstat` plugin from a custom plugin registry file",
+                example: "plugin use --plugin-config local-plugins.msgpackz gstat",
                 result: None,
             },
         ]
