@@ -81,12 +81,6 @@
                 buildInputs = [ previous.openssl ];
               };
               inc = { };
-              polars = {
-                buildInputs = [ previous.openssl ];
-                checkFlags = [
-                  "--skip=dataframe::command::core::to_repr::test::test_examples"
-                ];
-              };
               query = {
                 buildInputs = [
                   previous.openssl
@@ -135,7 +129,6 @@
               formats
               gstat
               inc
-              polars
               query
               ;
           };

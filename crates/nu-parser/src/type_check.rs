@@ -262,7 +262,7 @@ mod math {
 }
 
 /// Custom comparisons may return a bool (semver, matrix) or another custom
-/// value (polars expressions). Parse-time only has the type name, so allow both.
+/// value (plugin-defined expressions). Parse-time only has the type name, so allow both.
 fn custom_comparison_type(name: &str) -> Type {
     Type::one_of([Type::Bool, Type::Custom(name.into())])
 }

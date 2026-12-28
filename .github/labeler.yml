@@ -1,11 +1,6 @@
 # A bot for automatically labelling pull requests 
 # See https://github.com/actions/labeler
 
-A:plugin-polars:
-  - changed-files:
-    - any-glob-to-any-file:
-      - crates/nu_plugin_polars/**
-
 A:std-library:
   - changed-files:
     - any-glob-to-any-file:
@@ -36,5 +31,5 @@ A:plugins:
       - crates/nu-plugin-engine/**
       - crates/nu-plugin-protocol/**
       - crates/nu-plugin-test-support/**
-      # specific plugins (like polars)
+      # specific plugins
       - crates/nu_plugin_*/**

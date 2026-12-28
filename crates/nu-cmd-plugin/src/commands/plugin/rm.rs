@@ -68,8 +68,8 @@ fixed with `plugin add`.
                 result: None,
             },
             Example {
-                example: "plugin rm --plugin-config polars.msgpackz polars",
-                description: "Remove the installed signatures for the `polars` plugin from the \"polars.msgpackz\" plugin registry file.",
+                example: "plugin rm --plugin-config gstat.msgpackz gstat",
+                description: "Remove the installed signatures for the `gstat` plugin from the \"gstat.msgpackz\" plugin registry file.",
                 result: None,
             },
         ]

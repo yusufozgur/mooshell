@@ -105,7 +105,7 @@ mod test {
         let plugin = FormatCmdsPlugin {};
         let cmd = IntoPlist {};
 
-        let mut plugin_test = PluginTest::new("polars", plugin.into())?;
+        let mut plugin_test = PluginTest::new("formats", plugin.into())?;
         plugin_test.test_command_examples(&cmd)
     }
 }

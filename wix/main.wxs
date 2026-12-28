@@ -161,9 +161,6 @@
       <Component Id="Nu_Plugin_Query" Guid="*">
         <File Id="nu_plugin_query.exe" Source="$(var.SourceDir)\nu_plugin_query.exe" KeyPath="yes" />
       </Component>
-      <Component Id="Nu_Plugin_Polars" Guid="*">
-        <File Id="nu_plugin_polars.exe" Source="$(var.SourceDir)\nu_plugin_polars.exe" KeyPath="yes" />
-      </Component>
       <Component Id="Nu_Plugin_Formats" Guid="*">
         <File Id="nu_plugin_formats.exe" Source="$(var.SourceDir)\nu_plugin_formats.exe" KeyPath="yes" />
       </Component>

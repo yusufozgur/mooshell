@@ -67,8 +67,8 @@ apparent the next time `nu` is next launched with that plugin registry file.
                 result: None,
             },
             Example {
-                example: "plugin add --plugin-config polars.msgpackz nu_plugin_polars",
-                description: "Run the `nu_plugin_polars` plugin from the current directory or $env.NU_PLUGIN_DIRS, and install its signatures to the \"polars.msgpackz\" plugin registry file.",
+                example: "plugin add --plugin-config gstat.msgpackz nu_plugin_gstat",
+                description: "Run the `nu_plugin_gstat` plugin from the current directory or $env.NU_PLUGIN_DIRS, and install its signatures to the \"gstat.msgpackz\" plugin registry file.",
                 result: None,
             },
         ]

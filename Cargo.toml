@@ -49,7 +49,6 @@ members = [
   "crates/nu_plugin_formats",
   "crates/nu_plugin_gstat",
   "crates/nu_plugin_inc",
-  "crates/nu_plugin_polars",
   "crates/nu_plugin_query",
   "crates/nu_plugin_stress_internals",
   "crates/nu-cli",
@@ -125,7 +124,6 @@ nu_plugin_example = { path = "crates/nu_plugin_example", version = "0.117.0", de
 nu_plugin_formats = { path = "crates/nu_plugin_formats", version = "0.117.0", default-features = false }
 nu_plugin_gstat = { path = "crates/nu_plugin_gstat", version = "0.117.0", default-features = false }
 nu_plugin_inc = { path = "crates/nu_plugin_inc", version = "0.117.0", default-features = false }
-nu_plugin_polars = { path = "crates/nu_plugin_polars", version = "0.117.0", default-features = false }
 nu_plugin_query = { path = "crates/nu_plugin_query", version = "0.117.0", default-features = false }
 nu_plugin_stress_internals = { path = "crates/nu_plugin_stress_internals", version = "0.117.0", default-features = false }
 nuon = { path = "crates/nuon", version = "0.117.0", default-features = false }
@@ -259,7 +257,6 @@ sysinfo = "0.39.6"
 tabled = { version = "0.22", default-features = false }
 tempfile = "3.27"
 thiserror = "2.0.20"
-tokio = { version = "1.53.1" }
 toml = "1.1.4"
 toml_edit = "0.25.13"
 kdl = { version = "6.7.1", features = ["v1"] }
