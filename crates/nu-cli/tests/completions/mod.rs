@@ -1785,7 +1785,7 @@ fn command_wide_completion_external() {
 #[test]
 fn extern_external_argument_rest_completion() {
     let (_, _, mut engine, mut stack) = new_engine();
-    // `generate completions` attaches positional completions this way, keeping how the arguments parse.
+    // `external_arg@completer` attaches positional completions while keeping how the arguments parse.
     let setup = /* lang=nu */ r#"
         def "nu-complete tool remotes" [] { [{value: origin} {value: upstream}] }
 
