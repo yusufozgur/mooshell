@@ -264,15 +264,6 @@ pub fn add_shell_command_context(mut engine_state: EngineState) -> EngineState {
             UTouch,
             Glob,
             Watch,
-            Idx,
-            IdxInit,
-            IdxStatus,
-            IdxFind,
-            IdxSearch,
-            IdxWatch,
-            IdxDrop,
-            IdxDirs,
-            IdxFiles,
         };
 
         // Platform
