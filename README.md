@@ -1,23 +1,82 @@
-# MooShell :cow:
+# MooShell 🐮
 
 I like nushell's approach to shelling a lot, however it has accumulated too many
 features, so even if it has such a nice idea in the core, it is too bloated
-:cow:. I believe we can trim the excess fat and end up with a nice shell
+🐮. I believe we can trim the excess fat and end up with a nice shell
 language.
 
 
 ## Philosophy
 
-I believe the bloat was caused by a misdirection in how much nushell should do
+In my opinion the bloat is caused by a misdirection in how much nushell should do
 and was fueled by AI slop crisis we are in right now. So in this repo, we value
 elegance, minimalism, and human-crafted code.
 
 
+## Removed
+Removed:
+- MCP
+- idx
+- explore
+- tui
+- native clipboard
+- system-clipboard feature
+- generate completions
+- polars plugin
+- query plugin
+- matrix
+- random pass
+- config flatten
+
+Remove TODO(maybe):
+- run
+- nu-check examples
+- @structured
+- record * commands
+
+Wishlist
+- better plugin interface
 
 
+## Debloating metrics
 
+nushell is version 0.117.0, which mooshell was forked from. mooshell has
+everything in the Removed list taken out.
+
+| Metric                             |   nushell |  mooshell | Change |
+| ---------------------------------- | --------: | --------: | -----: |
+| Clean release build                |     444 s |     285 s |   -36% |
+| Packages in `Cargo.lock`           |     1,032 |       700 |   -32% |
+| `nu` binary (release)              |  85.4 MiB |  61.5 MiB |   -28% |
+| Target directory (release)         | 2,073 MiB | 1,509 MiB |   -27% |
+| Crates compiled for `nu`           |       591 |       447 |   -24% |
+| Lines of Rust                      |   496,051 |   409,959 |   -17% |
+| Peak memory at startup             |  32.1 MiB |  28.6 MiB |   -11% |
+| Built-in commands                  |       542 |       489 |   -10% |
+| Startup, no config                 |   15.0 ms |   14.1 ms |    -6% |
+
+### After each removal
+
+Each row includes the removals above it.
+
+| Removed                  |   Lines | Packages | Crates | Release build | `nu` binary |
+| ------------------------ | ------: | -------: | -----: | ------------: | ----------: |
+| (nushell)                | 496,051 |    1,032 |    591 |         444 s |    85.4 MiB |
+| MCP                      | 493,278 |    1,021 |    561 |         401 s |    77.5 MiB |
+| idx                      | 490,959 |      982 |    516 |         325 s |    69.6 MiB |
+| explore, tui             | 462,337 |      941 |    480 |         312 s |    64.1 MiB |
+| native clipboard         | 461,666 |      941 |    461 |         297 s |    63.0 MiB |
+| system-clipboard feature | 461,654 |      920 |    461 |         294 s |    63.0 MiB |
+| generate completions     | 456,073 |      920 |    461 |         291 s |    62.6 MiB |
+| polars plugin            | 416,986 |      753 |    461 |         290 s |    62.6 MiB |
+| query plugin             | 413,606 |      709 |    461 |         289 s |    62.6 MiB |
+| matrix                   | 410,537 |      701 |    454 |         286 s |    61.7 MiB |
+| random pass              | 410,400 |      700 |    447 |         287 s |    61.6 MiB |
+| config flatten           | 409,959 |      700 |    447 |         285 s |    61.5 MiB |
 
 <!-- 
+
+## Philosophy
 
 Nu draws inspiration from projects like PowerShell, functional programming languages, and modern CLI tools.
 Rather than thinking of files and data as raw streams of text, Nu looks at each input as something with structure.
