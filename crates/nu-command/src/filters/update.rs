@@ -18,7 +18,6 @@ impl Command for Update {
                     Type::List(Box::new(Type::Any)),
                     Type::List(Box::new(Type::Any)),
                 ),
-                (Type::Custom("matrix".into()), Type::Custom("matrix".into())),
             ])
             .required(
                 "field",
@@ -98,11 +97,6 @@ When updating a specific index, the closure will instead be run once. The first 
                     Value::test_int(4),
                     Value::test_int(3),
                 ])),
-            },
-            Example {
-                description: "Update a row in a matrix",
-                example: "[[1 2] [3 4]] | into matrix | update 0 [5 6] | matrix into-nu | to nuon",
-                result: Some(Value::test_string("[[5.0, 6.0], [3.0, 4.0]]")),
             },
         ]
     }
@@ -251,7 +245,7 @@ fn update(
     let head = call.head;
     let cell_path: CellPath = call.req(engine_state, stack, 0)?;
     let replacement: Value = call.req(engine_state, stack, 1)?;
-    // Keep non-iterable custom values (e.g. matrix) so cell-path updates stay
+    // Keep non-iterable custom values (e.g. semver) so cell-path updates stay
     // on the custom type. Iterable custom values such as SQLiteQueryBuilder
     // must become a list stream so closure updates run per row.
     let keep_as_custom = matches!(

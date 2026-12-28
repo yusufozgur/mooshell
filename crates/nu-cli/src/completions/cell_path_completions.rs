@@ -161,10 +161,6 @@ fn get_suggestions_by_value(
                 .into_iter()
                 .map(|s| to_suggestion(s.to_string(), None))
                 .collect(),
-            "matrix" => ["shape", "ndim", "size"]
-                .into_iter()
-                .map(|s| to_suggestion(s.to_string(), None))
-                .collect(),
             _ => vec![],
         },
         _ => vec![],

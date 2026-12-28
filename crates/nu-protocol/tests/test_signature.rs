@@ -241,13 +241,13 @@ fn get_output_type_custom_unioned_with_nothing_is_still_string() {
     assert_eq!(sig.get_output_type(Some(&input)), Some(Type::String));
 }
 
-/// The IO pairs of the real `update` command: record, table, `list<any>`, and `matrix`.
+/// The IO pairs of the real `update` command (record, table and `list<any>`), plus a custom type.
 fn update_like_signature() -> Signature {
     Signature::new("update").input_output_types(vec![
         (Type::record(), Type::record()),
         (Type::table(), Type::table()),
         (Type::list(Type::Any), Type::list(Type::Any)),
-        (Type::custom("matrix"), Type::custom("matrix")),
+        (Type::custom("semver"), Type::custom("semver")),
     ])
 }
 
@@ -261,7 +261,7 @@ fn get_output_type_chained_union_keeps_list_pair() {
         Type::record(),
         Type::table(),
         Type::list(Type::Any),
-        Type::custom("matrix"),
+        Type::custom("semver"),
     ]);
 
     let first = sig.get_output_type(Some(&Type::Any)).unwrap();
@@ -272,13 +272,13 @@ fn get_output_type_chained_union_keeps_list_pair() {
 #[test]
 fn get_output_type_list_unioned_with_custom_keeps_list_pair() {
     let sig = update_like_signature();
-    let input = Type::one_of([Type::list(Type::Int), Type::custom("matrix")]);
+    let input = Type::one_of([Type::list(Type::Int), Type::custom("semver")]);
 
     assert_eq!(
         sig.get_output_type(Some(&input)),
         Some(Type::one_of([
             Type::list(Type::Any),
-            Type::custom("matrix")
+            Type::custom("semver")
         ]))
     );
 }

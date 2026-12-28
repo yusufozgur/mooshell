@@ -206,17 +206,6 @@ impl Command for ParEach {
         let keep_order = call.has_flag(engine_state, stack, "keep-order")?;
         let signals = engine_state.signals().clone();
 
-        if matches!(&input, PipelineData::Value(Value::Custom { val, .. }, _) if val.type_name() == "matrix")
-        {
-            return Err(ShellError::Generic(
-                nu_protocol::shell_error::generic::GenericError::new(
-                    "Unsupported type",
-                    "Use `matrix map` for element-wise operations.",
-                    call.head,
-                ),
-            ));
-        }
-
         // Construct the evaluator once here, so a stale closure reports a single
         // error like `each` does instead of one error value per item. Empty input
         // never constructs an evaluator, so it stays a no-op like in `each`.

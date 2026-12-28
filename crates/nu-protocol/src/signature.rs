@@ -413,7 +413,7 @@ fn is_structured_type(ty: &Type) -> bool {
 /// A union input is checked one member at a time. The pair is a fallback only when every member
 /// that is assignable to `declared` gets there through that special case. Comparing the whole
 /// union drops real pairs, such as the `list<any>` pair of `update` for
-/// `oneof<list<int>, matrix>` input. Callers check that `input` is assignable to `declared`
+/// `oneof<list<int>, semver>` input. Callers check that `input` is assignable to `declared`
 /// first, so at least one member is.
 fn is_custom_structured_fallback(input: &Type, declared: &Type) -> bool {
     if !type_involves_custom(input) || !is_structured_type(declared) {

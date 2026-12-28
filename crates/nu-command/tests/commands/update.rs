@@ -396,20 +396,13 @@ fn update_into_datetime_on_sqlite_query_builder() -> Result {
     })
 }
 
-#[test]
-fn update_matrix_row_preserves_matrix_type() -> Result {
-    test()
-        .run("[[1 2] [3 4]] | into matrix | update 0 [5 6] | describe")
-        .expect_value_eq("matrix")
-}
-
-// `update` dropped its `list<any>` pair for a union input holding `matrix`: the output of a first
-// `update` on an untyped command's list, or a list-or-matrix union. The runtime `let` check then
+// `update` dropped its `list<any>` pair for a union input holding a custom type: the output of a first
+// `update` on an untyped command's list, or a list-or-custom union. The runtime `let` check then
 // rejected the list (#19378).
 #[rstest]
 #[case::untyped_command("def f [] { [1 2] }; let x = f | update 0 null | update 1 null; $x")]
-#[case::list_or_matrix(
-    "let x = (if true { [1 2] } else { [[1 2]] | into matrix }) | update 0 null | update 1 null; $x"
+#[case::list_or_custom(
+    "let x = (if true { [1 2] } else { '1.2.3' | into semver }) | update 0 null | update 1 null; $x"
 )]
 #[nu_test_support::test]
 #[exp(ENFORCE_RUNTIME_ANNOTATIONS)]
