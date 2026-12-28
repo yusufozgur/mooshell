@@ -19,7 +19,7 @@ export def dark-theme [] {
         string: default
         nothing: default
         binary: default
-        # binary hex viewer styles (table / explore)
+        # binary hex viewer styles (table)
         binary_null_char: grey42
         binary_printable: cyan_bold
         binary_whitespace: green_bold
@@ -94,7 +94,7 @@ export def light-theme [] {
         string: dark_gray
         nothing: dark_gray
         binary: dark_gray
-        # binary hex viewer styles (table / explore)
+        # binary hex viewer styles (table)
         binary_null_char: grey42
         binary_printable: cyan_bold
         binary_whitespace: green_bold

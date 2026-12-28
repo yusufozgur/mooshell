@@ -44,8 +44,7 @@ fn setup_shell_engine() -> EngineState {
     let engine_state = nu_command::add_shell_command_context(engine_state);
     let engine_state = nu_cmd_extra::add_extra_command_context(engine_state);
     let engine_state = nu_cli::add_cli_context(engine_state);
-    let engine_state = nu_explore::add_explore_context(engine_state);
-    let mut engine_state = finish_engine_setup(nu_tui::add_tui_context(engine_state));
+    let mut engine_state = finish_engine_setup(engine_state);
     load_standard_library(&mut engine_state).expect("the standard library loads");
     engine_state
 }

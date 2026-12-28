@@ -133,4 +133,4 @@ Here are some guidelines on how to write release note summaries. **These aren't 
       TODO
 * Use callouts for notes, tips, and warnings
   TODO explain gh callouts vs blog callouts
-* Do not use screenshots to represent code or output that can be represented sufficiently informatively as text in a code fence (triple backtick section). Do use a screenshot to demonstrate things that are not otherwise easy to explain (e.g. new behavior in the completion UI, `explore` etc.). Make sure to use a reasonable crop and resolution, as we want to make sure the page loading times are quick.
+* Do not use screenshots to represent code or output that can be represented sufficiently informatively as text in a code fence (triple backtick section). Do use a screenshot to demonstrate things that are not otherwise easy to explain (e.g. new behavior in the completion UI). Make sure to use a reasonable crop and resolution, as we want to make sure the page loading times are quick.

@@ -52,7 +52,6 @@ pub static ASSETS: LazyLock<PathBuf> =
 // By using different engine states depending on the group key, we can ensure that behavior from
 // experimental options or environment variables take proper effect in the setup of an engine state.
 static INITIAL_ENGINE_STATES: KeyedLazyLock<GroupKey, EngineState> = KeyedLazyLock::new(|_| {
-    // Some modules below are commented out because they don't depend on nu-test-support
     // Copied from `nu::command_context::add_command_context`
     let engine_state = nu_cmd_lang::create_default_context();
     #[cfg(feature = "plugin")]
@@ -61,9 +60,6 @@ static INITIAL_ENGINE_STATES: KeyedLazyLock<GroupKey, EngineState> = KeyedLazyLo
     let engine_state = nu_cmd_extra::add_extra_command_context(engine_state);
     #[cfg(feature = "os")]
     let engine_state = nu_cli::add_cli_context(engine_state);
-    // let engine_state = nu_explore::add_explore_context(engine_state);
-    #[cfg(feature = "os")]
-    let engine_state = nu_tui::add_tui_context(engine_state);
 
     // Make `engine_state` mutable without fiddling with features
     let mut engine_state = engine_state;

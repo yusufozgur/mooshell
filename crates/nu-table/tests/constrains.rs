@@ -775,7 +775,7 @@ fn priority_column_takes_the_room_other_columns_give_up() {
 
 #[test]
 fn unbounded_width_keeps_natural_widths() {
-    // `explore` draws its tables with `usize::MAX` as the width.
+    // `usize::MAX` as the width means no limit.
     let data = vec![create_row(3); 2];
     let unbounded = create_table(data.clone(), TestCase::new(usize::MAX).header());
     let fitting = create_table(data, TestCase::new(100).header());
