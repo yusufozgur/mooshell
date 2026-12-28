@@ -101,7 +101,6 @@ percent-encoding = { workspace = true }
 pure-rust-locales = { workspace = true }
 print-positions = { workspace = true }
 quick-xml = { workspace = true }
-aegis-password-generator = { workspace = true, optional = true }
 rand = { workspace = true, optional = true }
 getrandom = { workspace = true, optional = true }
 rayon = { workspace = true }
@@ -222,7 +221,6 @@ os = [
 # They work with JS (usually with wasm-bindgen) or regular OS support.
 # Hence they are also put under the 'os' feature to avoid repetition.
 js = [
-	"aegis-password-generator",
 	"getrandom",
 	"getrandom/wasm_js",
 	"rand",
