@@ -85,7 +85,6 @@ members = [
   "crates/nu-utils",
   "crates/nu-heavy-utils",
   "crates/nuon",
-  "crates/nu-mcp",
   "crates/testbins",
 ]
 
@@ -108,7 +107,6 @@ nu-glob = { path = "crates/nu-glob", version = "0.117.0", default-features = fal
 nu-heavy-utils = { path = "crates/nu-heavy-utils", version = "0.117.0", default-features = false }
 nu-json = { path = "crates/nu-json", version = "0.117.0", default-features = false }
 nu-lsp = { path = "crates/nu-lsp", version = "0.117.0", default-features = false }
-nu-mcp = { path = "crates/nu-mcp", version = "0.117.0", default-features = false }
 nu-parser = { path = "crates/nu-parser", version = "0.117.0", default-features = false }
 nu-path = { path = "crates/nu-path", version = "0.117.0", default-features = false }
 nu-plugin = { path = "crates/nu-plugin", version = "0.117.0", default-features = false, features = ["local-socket"] }
@@ -346,7 +344,6 @@ nu-experimental = { workspace = true }
 nu-explore = { workspace = true }
 nu-tui = { workspace = true }
 nu-lsp = { workspace = true, optional = true }
-nu-mcp = { workspace = true, optional = true }
 nu-parser = { workspace = true }
 nu-path = { workspace = true }
 nu-plugin-engine = { workspace = true, features = ["local-socket"], optional = true }
@@ -412,7 +409,6 @@ tempfile = { workspace = true }
 full = [
   "dap",
   "lsp",
-  "mcp",
   "network",
   "plugin",
   "rustls-tls",
@@ -440,11 +436,6 @@ dap = ["dep:nu-dap"]
 
 lsp = ["dep:nu-lsp"]
 
-mcp = [
-  "dep:nu-mcp",
-  "nu-mcp/mcp",
-]
-
 network = ["nu-command/network"]
 native-tls = ["nu-command/native-tls"]
 rustls-tls = ["nu-command/rustls-tls"]
@@ -452,7 +443,6 @@ rustls-tls = ["nu-command/rustls-tls"]
 default = [
   "dap",
   "lsp",
-  "mcp",
   "network",
   "plugin",
   "rustls-tls",

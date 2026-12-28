@@ -73,7 +73,7 @@ impl ForegroundChild {
     /// Spawn with Windows job isolation and optional console detachment.
     ///
     /// A new process group disables CTRL_C_EVENT for background jobs, but unlike Unix process
-    /// groups it does not isolate CTRL_BREAK_EVENT. Detached completion and MCP processes also
+    /// groups it does not isolate CTRL_BREAK_EVENT. Detached completion processes also
     /// need CREATE_NO_WINDOW; combine these flags here because creation_flags replaces them.
     /// Callers must not set additional creation flags on the command before calling this method.
     #[cfg(windows)]

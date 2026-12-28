@@ -86,11 +86,6 @@ fn help_lists_all_flags() -> TestResult {
         }
     }
 
-    #[cfg(feature = "mcp")]
-    {
-        assert!(stdout.contains("--mcp"), "missing --mcp");
-    }
-
     Ok(())
 }
 
@@ -691,21 +686,6 @@ fn lsp_flag_accepts_run() -> TestResult {
 
     assert!(!output.status.success());
     assert!(stderr.contains("disconnected channel"));
-
-    Ok(())
-}
-
-#[test]
-fn mcp_flag_runs_when_enabled() -> TestResult {
-    #[cfg(feature = "mcp")]
-    {
-        let mut cmd = Command::new(cargo_bin!());
-        let output = cmd
-            .args(["--no-config-file", "--no-std-lib", "--mcp"])
-            .output()?;
-
-        assert!(output.status.success());
-    }
 
     Ok(())
 }

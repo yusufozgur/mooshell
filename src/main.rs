@@ -99,14 +99,14 @@ impl miette::Diagnostic for Panic {
 fn main() -> Result<()> {
     // `$nu.startup-time` runs from here to the moment the shell is ready: the first prompt in the
     // REPL, the start of evaluation for `-c` and script runs, or the start of serving for the
-    // `--lsp`, `--mcp` and `--dap` servers. It starts inside the shell, as bash's and zsh's timers
+    // `--lsp` and `--dap` servers. It starts inside the shell, as bash's and zsh's timers
     // do, rather than at process creation: the process keeps its creation time and CPU time across
     // `exec`, so after `exec nu` those would also count the program that ran before.
     let entire_start_time = nu_utils::time::Instant::now();
     let mut start_time = entire_start_time;
     // Replicated from `miette::set_panic_hook`, but writes via `writeln!(io::stderr(), …)`
     // instead of `eprintln!`. `eprintln!`/`println!` panic on a broken stderr/stdout
-    // (parent terminal/pty closed), so when our parent (Codex, Ghostty, an MCP host, …)
+    // (parent terminal/pty closed), so when our parent (Codex, Ghostty, …)
     // exits and closes our pipes, the original hook re-panics from inside the panic
     // handler — and Rust escalates the double-panic to `abort()`, producing a crash
     // report for what should be a clean shutdown.
@@ -174,9 +174,7 @@ fn main() -> Result<()> {
     // Get the current working directory from the environment.
     let init_cwd = current_dir_from_environment();
 
-    if !parsed_nu_cli_args.is_mcp() {
-        ctrlc_protection(&mut engine_state, is_repl);
-    }
+    ctrlc_protection(&mut engine_state, is_repl);
 
     #[cfg(all(feature = "rustls-tls", feature = "network"))]
     nu_command::tls::CRYPTO_PROVIDER.default();
@@ -294,10 +292,9 @@ fn main() -> Result<()> {
     nu_command::init_shared_memory_db()?;
 
     engine_state.is_lsp = parsed_nu_cli_args.is_lsp();
-    // Here, not in the `--dap` and `--mcp` branches at the end: `generate_nu_constant()`
-    // below bakes `$nu.is-dap` and `$nu.is-mcp`, and those branches' startup files must see them.
+    // Here, not in the `--dap` branch at the end: `generate_nu_constant()` below bakes
+    // `$nu.is-dap`, and that branch's startup files must see it.
     engine_state.is_dap = parsed_nu_cli_args.is_dap();
-    engine_state.is_mcp = parsed_nu_cli_args.is_mcp();
     engine_state.is_interactive = parsed_nu_cli_args.interactive_shell.is_some() || is_repl;
     engine_state.is_repl = is_repl;
 
@@ -588,53 +585,6 @@ fn main() -> Result<()> {
     }
 
     match run_mode {
-        #[cfg(feature = "mcp")]
-        RunMode::Mcp => {
-            start_time = nu_utils::time::Instant::now();
-            let mcp_transport_kind = parsed_nu_cli_args
-                .mcp_transport
-                .as_ref()
-                .map(|value| value.item.as_str());
-            let is_stdio_transport = !matches!(mcp_transport_kind, Some("http"));
-
-            if parsed_nu_cli_args.no_config_file.is_none() {
-                let mut stack = if is_stdio_transport {
-                    // Keep MCP stdio transport clean by capturing startup stdout in stack output.
-                    // This is cross-platform and avoid spilling stdout into mcp messages.
-                    // The `print` command also checks for MCP/LCP before printing to stdout.
-                    nu_protocol::engine::Stack::new().collect_value()
-                } else {
-                    nu_protocol::engine::Stack::new()
-                };
-                config_files::setup_config(
-                    &mut engine_state,
-                    &mut stack,
-                    parsed_nu_cli_args.login_shell.is_some(),
-                );
-            }
-            let transport = match mcp_transport_kind {
-                Some("http") => nu_mcp::McpTransport::http(
-                    parsed_nu_cli_args.mcp_host.clone(),
-                    parsed_nu_cli_args.mcp_port,
-                )
-                .with_allowed_hosts(
-                    parsed_nu_cli_args
-                        .mcp_allowed_hosts
-                        .map(|hosts| hosts.into_iter().map(|s| s.item).collect()),
-                )
-                .with_allowed_origins(
-                    parsed_nu_cli_args
-                        .mcp_allowed_origins
-                        .map(|origins| origins.into_iter().map(|s| s.item).collect()),
-                ),
-                _ => nu_mcp::McpTransport::Stdio,
-            };
-            engine_state.finish_startup();
-            perf!("mcp started", start_time, use_color);
-            nu_mcp::initialize_mcp_server(engine_state, transport)?;
-            Ok(())
-        }
-
         #[cfg(feature = "lsp")]
         RunMode::Lsp => {
             start_time = nu_utils::time::Instant::now();

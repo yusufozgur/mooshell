@@ -46,8 +46,6 @@ const TABLE_MODE_VALUES: &[&str] = &[
 const ERROR_STYLE_VALUES: &[&str] = &["fancy", "plain", "short"];
 const LOG_LEVEL_VALUES: &[&str] = &["error", "warn", "info", "debug", "trace", "perf"];
 const LOG_TARGET_VALUES: &[&str] = &["stdout", "stderr", "mixed", "file"];
-#[cfg(feature = "mcp")]
-const MCP_TRANSPORT_VALUES: &[&str] = &["stdio", "http"];
 
 // Parsed CLI output with nushell flags and script information.
 #[derive(Clone, Debug)]
@@ -62,8 +60,6 @@ pub(crate) enum RunMode {
     Repl,
     Commands(Spanned<String>),
     Script,
-    #[cfg(feature = "mcp")]
-    Mcp,
     #[cfg(feature = "lsp")]
     Lsp,
     #[cfg(feature = "dap")]
@@ -80,10 +76,6 @@ impl ParsedCli {
     /// `-i` makes commands and scripts interactive, but they still exit when done rather than
     /// return to a prompt. Server modes take precedence over commands and scripts.
     pub(crate) fn run_mode(&self) -> RunMode {
-        #[cfg(feature = "mcp")]
-        if self.nu.is_mcp() {
-            return RunMode::Mcp;
-        }
         #[cfg(feature = "lsp")]
         if self.nu.is_lsp() {
             return RunMode::Lsp;
@@ -425,59 +417,6 @@ const CLI_FLAGS: &[CliFlag] = &[
         CliCategory::Plugins,
         "nu --plugins /path/nu_plugin_one --plugins /path/nu_plugin_two",
     ),
-    #[cfg(feature = "mcp")]
-    CliFlag::switch(
-        "mcp",
-        None,
-        "start nu's model context protocol server",
-        CliCategory::Startup,
-        "nu --mcp",
-    ),
-    #[cfg(feature = "mcp")]
-    CliFlag::value(
-        "mcp-transport",
-        None,
-        ValueHint::String,
-        "transport to use for MCP server (stdio or http)",
-        CliCategory::Startup,
-        "nu --mcp --mcp-transport http",
-    ),
-    #[cfg(feature = "mcp")]
-    CliFlag::value(
-        "mcp-port",
-        None,
-        ValueHint::Int,
-        "port for MCP HTTP transport (default 8080)",
-        CliCategory::Startup,
-        "nu --mcp --mcp-transport http --mcp-port 3000",
-    ),
-    #[cfg(feature = "mcp")]
-    CliFlag::value(
-        "mcp-host",
-        None,
-        ValueHint::String,
-        "address the MCP HTTP transport binds to (default 127.0.0.1)",
-        CliCategory::Startup,
-        "nu --mcp --mcp-transport http --mcp-host 0.0.0.0",
-    ),
-    #[cfg(feature = "mcp")]
-    CliFlag::value(
-        "mcp-allowed-hosts",
-        None,
-        ValueHint::ListString,
-        "list of allowed `Host` header values, guarding against DNS-rebinding attacks (default: loopback-only)",
-        CliCategory::Startup,
-        r#"nu --mcp --mcp-transport http --mcp-allowed-hosts="example.com,localhost""#,
-    ),
-    #[cfg(feature = "mcp")]
-    CliFlag::value(
-        "mcp-allowed-origins",
-        None,
-        ValueHint::ListString,
-        "list of allowed CORS origins (default: none, which disables Origin validation for backward compatibility)",
-        CliCategory::Startup,
-        r#"nu --mcp --mcp-transport http --mcp-allowed-origins="https://example.com,https://localhost""#,
-    ),
 ];
 
 // Container for parsed CLI values before conversion to NushellCliArgs.
@@ -517,18 +456,6 @@ struct CliValues {
     ide_check: Option<Value>,
     ide_ast: Option<Spanned<String>>,
     experimental_options: Option<Vec<Spanned<String>>>,
-    #[cfg(feature = "mcp")]
-    mcp: bool,
-    #[cfg(feature = "mcp")]
-    mcp_transport: Option<Spanned<String>>,
-    #[cfg(feature = "mcp")]
-    mcp_port: Option<u16>,
-    #[cfg(feature = "mcp")]
-    mcp_host: Option<String>,
-    #[cfg(feature = "mcp")]
-    mcp_allowed_hosts: Option<Vec<Spanned<String>>>,
-    #[cfg(feature = "mcp")]
-    mcp_allowed_origins: Option<Vec<Spanned<String>>>,
 }
 
 // Error type for CLI parsing with optional help text.
@@ -858,44 +785,6 @@ fn parse_cli_args_with_command_line(
                     cli.plugins.get_or_insert_with(Vec::new).extend(parsed);
                 }
             }
-            #[cfg(feature = "mcp")]
-            Long("mcp") => cli.mcp = true,
-            #[cfg(feature = "mcp")]
-            Long("mcp-transport") => {
-                let value = parse_validated_option(
-                    &mut parser,
-                    "mcp-transport",
-                    MCP_TRANSPORT_VALUES,
-                    "mcp transport",
-                )?;
-                cli.mcp_transport = Some(spanned_value(value));
-            }
-            #[cfg(feature = "mcp")]
-            Long("mcp-port") => {
-                let value = parse_port_value(&mut parser, "mcp-port")?;
-                cli.mcp_port = Some(value);
-            }
-            #[cfg(feature = "mcp")]
-            Long("mcp-host") => {
-                let value = parse_string_value(&mut parser, "mcp-host")?;
-                cli.mcp_host = Some(value);
-            }
-            #[cfg(feature = "mcp")]
-            Long("mcp-allowed-hosts") => {
-                let values = parse_list_values(&mut parser, "mcp-allowed-hosts")?;
-                let parsed = split_list_values(values);
-                cli.mcp_allowed_hosts
-                    .get_or_insert_with(Vec::new)
-                    .extend(parsed.into_iter().map(spanned_value));
-            }
-            #[cfg(feature = "mcp")]
-            Long("mcp-allowed-origins") => {
-                let values = parse_list_values(&mut parser, "mcp-allowed-origins")?;
-                let parsed = split_list_values(values);
-                cli.mcp_allowed_origins
-                    .get_or_insert_with(Vec::new)
-                    .extend(parsed.into_iter().map(spanned_value));
-            }
             Value(value) => {
                 let value = value.string().map_err(|_| {
                     CliError::new("Invalid argument", "argument is not valid unicode")
@@ -962,18 +851,6 @@ fn parse_cli_args_with_command_line(
             ide_check: cli.ide_check,
             ide_ast: cli.ide_ast,
             experimental_options: cli.experimental_options,
-            #[cfg(feature = "mcp")]
-            mcp: cli.mcp,
-            #[cfg(feature = "mcp")]
-            mcp_transport: cli.mcp_transport,
-            #[cfg(feature = "mcp")]
-            mcp_port: cli.mcp_port,
-            #[cfg(feature = "mcp")]
-            mcp_host: cli.mcp_host,
-            #[cfg(feature = "mcp")]
-            mcp_allowed_hosts: cli.mcp_allowed_hosts,
-            #[cfg(feature = "mcp")]
-            mcp_allowed_origins: cli.mcp_allowed_origins,
         },
         script_name,
         args_to_script,
@@ -1158,19 +1035,6 @@ fn parse_int_value(parser: &mut lexopt::Parser, name: &str) -> Result<i64, CliEr
         )
         .with_help("Provide a whole number for this option.")
     })
-}
-
-#[cfg(feature = "mcp")]
-// Parse and validate a TCP port number.
-fn parse_port_value(parser: &mut lexopt::Parser, name: &str) -> Result<u16, CliError> {
-    let value = parse_int_value(parser, name)?;
-    if !(1..=u16::MAX as i64).contains(&value) {
-        return Err(
-            CliError::new(format!("Invalid value for `--{name}`"), "invalid port")
-                .with_help("Provide a TCP port between 1 and 65535."),
-        );
-    }
-    Ok(value as u16)
 }
 
 // Helper to parse IDE integer options and wrap in Value::int.
@@ -1816,18 +1680,6 @@ pub(crate) struct NushellCliArgs {
     pub(crate) ide_check: Option<Value>,
     pub(crate) ide_ast: Option<Spanned<String>>,
     pub(crate) experimental_options: Option<Vec<Spanned<String>>>,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp: bool,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp_transport: Option<Spanned<String>>,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp_port: Option<u16>,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp_host: Option<String>,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp_allowed_hosts: Option<Vec<Spanned<String>>>,
-    #[cfg(feature = "mcp")]
-    pub(crate) mcp_allowed_origins: Option<Vec<Spanned<String>>>,
 }
 
 impl NushellCliArgs {
@@ -1848,17 +1700,6 @@ impl NushellCliArgs {
             self.dap
         }
         #[cfg(not(feature = "dap"))]
-        {
-            false
-        }
-    }
-
-    pub(crate) fn is_mcp(&self) -> bool {
-        #[cfg(feature = "mcp")]
-        {
-            self.mcp
-        }
-        #[cfg(not(feature = "mcp"))]
         {
             false
         }
@@ -1917,8 +1758,6 @@ mod tests {
         assert!(matches!(parse_nu_args(&["--lsp"]).run_mode(), RunMode::Lsp));
         #[cfg(feature = "dap")]
         assert!(matches!(parse_nu_args(&["--dap"]).run_mode(), RunMode::Dap));
-        #[cfg(feature = "mcp")]
-        assert!(matches!(parse_nu_args(&["--mcp"]).run_mode(), RunMode::Mcp));
     }
 
     #[test]
@@ -1942,7 +1781,6 @@ mod tests {
         assert_eq!(parsed.nu.log_level.as_ref().unwrap().item, "info");
     }
 
-    #[cfg(feature = "mcp")]
     fn items(values: Option<Vec<Spanned<String>>>) -> Vec<String> {
         values
             .expect("list should be set")
@@ -1951,21 +1789,20 @@ mod tests {
             .collect()
     }
 
-    #[cfg(feature = "mcp")]
     #[test]
-    fn mcp_allowed_hosts_accepts_comma_bracketed_and_repeated_forms() {
+    fn log_include_accepts_comma_bracketed_and_repeated_forms() {
         let args = vec![
             OsString::from("nu"),
-            OsString::from("--mcp-allowed-hosts"),
+            OsString::from("--log-include"),
             OsString::from("localhost,example.com"),
-            OsString::from("--mcp-allowed-hosts=[a.test, b.test:8080]"),
-            OsString::from("--mcp-allowed-hosts"),
+            OsString::from("--log-include=[a.test, b.test:8080]"),
+            OsString::from("--log-include"),
             OsString::from("c.test"),
         ];
 
         let parsed = parse_cli_args(args).expect("should parse args");
         assert_eq!(
-            items(parsed.nu.mcp_allowed_hosts),
+            items(parsed.nu.log_include),
             vec![
                 "localhost",
                 "example.com",
@@ -1976,67 +1813,32 @@ mod tests {
         );
     }
 
-    #[cfg(feature = "mcp")]
     #[test]
-    fn mcp_allowed_hosts_preserves_ipv6_authorities() {
+    fn log_include_preserves_brackets_inside_items() {
         let args = vec![
             OsString::from("nu"),
-            OsString::from("--mcp-allowed-hosts=[::1]:8080"),
-            OsString::from("--mcp-allowed-hosts=[[::1]:9090, localhost]"),
+            OsString::from("--log-include=[::1]:8080"),
+            OsString::from("--log-include=[[::1]:9090, localhost]"),
         ];
 
         let parsed = parse_cli_args(args).expect("should parse args");
         assert_eq!(
-            items(parsed.nu.mcp_allowed_hosts),
+            items(parsed.nu.log_include),
             vec!["[::1]:8080", "[::1]:9090", "localhost"]
         );
     }
 
-    #[cfg(feature = "mcp")]
     #[test]
-    fn mcp_allowed_lists_accept_empty_input() {
+    fn log_filters_accept_empty_input() {
         let args = vec![
             OsString::from("nu"),
-            OsString::from("--mcp-allowed-hosts=[]"),
-            OsString::from("--mcp-allowed-origins="),
+            OsString::from("--log-include=[]"),
+            OsString::from("--log-exclude="),
         ];
 
         let parsed = parse_cli_args(args).expect("should parse args");
-        assert!(items(parsed.nu.mcp_allowed_hosts).is_empty());
-        assert!(items(parsed.nu.mcp_allowed_origins).is_empty());
-    }
-
-    #[cfg(feature = "mcp")]
-    #[test]
-    fn mcp_allowed_origins_parses_list() {
-        let args = vec![
-            OsString::from("nu"),
-            OsString::from("--mcp-allowed-origins=[http://localhost:3000, https://example.com]"),
-        ];
-
-        let parsed = parse_cli_args(args).expect("should parse args");
-        assert_eq!(
-            items(parsed.nu.mcp_allowed_origins),
-            vec!["http://localhost:3000", "https://example.com"]
-        );
-    }
-
-    #[cfg(feature = "mcp")]
-    #[test]
-    fn mcp_allowed_hosts_accepts_unquoted_shell_split_list() {
-        // `--mcp-allowed-hosts [[::1]:8080, localhost]` without quotes
-        let args = vec![
-            OsString::from("nu"),
-            OsString::from("--mcp-allowed-hosts"),
-            OsString::from("[[::1]:8080,"),
-            OsString::from("localhost]"),
-        ];
-
-        let parsed = parse_cli_args(args).expect("should parse args");
-        assert_eq!(
-            items(parsed.nu.mcp_allowed_hosts),
-            vec!["[::1]:8080", "localhost"]
-        );
+        assert!(items(parsed.nu.log_include).is_empty());
+        assert!(items(parsed.nu.log_exclude).is_empty());
     }
 
     #[test]
@@ -2050,16 +1852,7 @@ mod tests {
         ];
 
         let parsed = parse_cli_args(args).expect("should parse args");
-        assert_eq!(
-            parsed
-                .nu
-                .log_include
-                .expect("log include")
-                .into_iter()
-                .map(|v| v.item)
-                .collect::<Vec<_>>(),
-            vec!["error", "warn"]
-        );
+        assert_eq!(items(parsed.nu.log_include), vec!["error", "warn"]);
     }
 
     #[test]

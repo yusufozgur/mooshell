@@ -265,8 +265,8 @@ If you create a custom command with this name, that will be used instead."
                 }
             },
             PipelineData::Empty => {
-                // MCP and background completions must not inherit the live terminal.
-                if engine_state.is_mcp || stack.suppress_stdin {
+                // Background completions must not inherit the live terminal.
+                if stack.suppress_stdin {
                     command.stdin(Stdio::null());
                 } else {
                     command.stdin(Stdio::inherit());
@@ -282,7 +282,7 @@ If you create a custom command with this name, that will be used instead."
         // Detach even when stdin is a pipe of candidates (`ls | fzf`). Otherwise
         // the child keeps `/dev/tty` and races reedline from a completion thread.
         #[cfg(unix)]
-        if engine_state.is_mcp || stack.suppress_stdin {
+        if stack.suppress_stdin {
             prepare_background_command(&mut command);
         }
 
@@ -297,7 +297,7 @@ If you create a custom command with this name, that will be used instead."
                 ForegroundChild::spawn_with_job_control(
                     command,
                     engine_state.is_background_job(),
-                    engine_state.is_mcp || stack.suppress_stdin,
+                    stack.suppress_stdin,
                 )
             }
             #[cfg(unix)]

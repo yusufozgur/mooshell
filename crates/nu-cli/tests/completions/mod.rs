@@ -3303,7 +3303,6 @@ fn variables_completions() {
         "is-interactive",
         "is-login",
         "is-lsp",
-        "is-mcp",
         "loginshell-path",
         "os-info",
         "pid",
